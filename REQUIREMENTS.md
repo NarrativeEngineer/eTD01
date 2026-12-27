@@ -27,20 +27,30 @@ Successful treatment turns items into usable (tradeable) stock or cooking ingred
   - Keeps the E-Mart powered.
   - Failure to pay → power loss (slower towers, reduced treatment effectiveness, or increased infection risk).
 
-### Treatment Towers (upgradable)
-- Basic Irradiator
-- UV Treatment
-- Microwave
-- Sonic Wave
-- Disinfect Spray
-- Wash Station (water gun)
-- Further upgrades via spelling
+### Treatment Towers & Contamination
+Each near-expiry food has a **contamination base value**. Towers must deliver enough hits/treatment to reduce contamination to zero.
+
+**Starting setup (parity level 1):**
+- Initial tower: simple **UV irradiation beams**.
+- Initial stock / starter food: **Dried Lima Beans** (low contamination risk, base value requiring a few blasts).
+- UV beam needs **5 hits** to fully treat dried lima beans.
+- Correct spelling upgrade reduces required hits to **2**.
+
+**Progression rule — Tower / Food Contamination Parity:**
+- As levels increase, incoming food has higher contamination base values.
+- Higher contamination requires different (or upgraded) towers and more powerful treatment.
+- Available towers and food contamination levels stay in **parity** so the player always has a viable treatment path but must upgrade to keep up.
+
+**Planned tower progression (examples):**
+- Level 1: UV Irradiation beams (dried lima beans, 5 → 2 hits)
+- Later: Microwave, Sonic Wave, Disinfect Spray, Wash Station (water gun), etc.
+- Each new tower type handles higher contamination bands; spelling upgrades improve efficiency (fewer hits, faster beams, wider coverage).
 
 ### Spelling Upgrade System
 - Words must be **readable on screen**.
 - Word **flashes three times**.
 - Player gets a chance to spell it correctly.
-- Correct spelling upgrades a tower or unlocks a new treatment type.
+- Correct spelling upgrades a tower (e.g. reduces required hits) or unlocks a new treatment type.
 - Cooldown before the next word appears.
 
 ### Pets
@@ -63,12 +73,13 @@ Successful treatment turns items into usable (tradeable) stock or cooking ingred
 
 ## Next Steps
 1. Adapt the forked Phaser base into the eTD01 theme.
-2. Implement grocery batch types and treatment tower visuals/logic.
-3. Build the on-screen word flash (3×) + spelling input system with cooldown.
-4. Add trading system for conveyor upgrades, expanded slots, and solar battery upkeep.
-5. Add pet selection and buff system.
-6. Integrate Google auth + score persistence.
-7. Prototype cooking goal for self + pets.
+2. Implement dried lima beans as starter food + simple UV irradiation tower (5 hits → 2 hits via spelling).
+3. Define contamination base values per food type and enforce tower/food parity by level.
+4. Build the on-screen word flash (3×) + spelling input system with cooldown.
+5. Add trading system for conveyor upgrades, expanded slots, and solar battery upkeep.
+6. Add pet selection and buff system.
+7. Integrate Google auth + score persistence.
+8. Prototype cooking goal for self + pets.
 
 ---
-*Updated with batch deliveries, trading, and solar battery upkeep.*
+*Updated with initial UV tower, dried lima beans, contamination values, and tower-food parity.*
