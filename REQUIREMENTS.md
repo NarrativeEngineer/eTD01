@@ -88,11 +88,34 @@ Towers are themed around cats, dogs, and fungi with distinct personalities. Each
 - Higher levels introduce foods with higher contamination that reward multi-tower setups rather than a single super-tower.
 
 ### Spelling Upgrade System
-- Words must be **readable on screen**.
-- Word **flashes three times**.
-- Player gets a chance to spell it correctly.
+- Words must be **readable and typeable on screen**.
+- **Character limit:** 10 characters maximum (ensures full visibility and easy typing on mobile).
+- **Font:** Orbitron (free via Google Fonts, SIL Open Font License). Consistent across all spelling prompts.
+- **Typeface:** White.
+- **Background:** 70% transparent dark green panel for high contrast.
+- Word **flashes three times**, then the player gets a chance to spell it correctly.
 - Correct spelling upgrades a tower (fewer hits, unlocks slow/DoT/AoE, advances to next visual state, or new tower type) **or** unlocks conveyor belt segment modifiers (after level 3).
 - Cooldown before the next word appears.
+
+**Starter Word List (≤10 letters):**
+| Word | Length | Effect |
+|------|--------|--------|
+| BEAM | 4 | UV tower: reduce required hits (5→2) |
+| GLOW | 4 | UV tower: faster fire rate |
+| WASH | 4 | Power Wash: unlock AoE splash |
+| MIST | 4 | Disinfect Spray: unlock lingering DoT |
+| SLOW | 4 | Sonic Wave: stronger slow |
+| HEAT | 4 | Microwave: residual heat DoT |
+| CLEAN | 5 | General tower efficiency boost |
+| FRESH | 5 | Extra stock protection |
+| POWER | 5 | Solar battery cost reduction |
+| SPEED | 5 | Conveyor speed modifier (after level 3) |
+| SORT | 4 | Conveyor sorting modifier (after level 3) |
+| EXTRA | 5 | Conveyor extra processing time (after level 3) |
+| SAFE | 4 | Stock infection resistance |
+| PURE | 4 | Louis Pasteur special flair |
+| CAT | 3 | Pet-related buff window |
+| DOG | 3 | Pet-related buff window |
 
 ### Pets
 - Real cat and dog breeds with distinct personalities.
@@ -117,18 +140,20 @@ Towers are themed around cats, dogs, and fungi with distinct personalities. Each
 - Educational spelling + definitions component.
 - Web-hostable (Phaser 3 + Vite).
 - Mobile-friendly: map uses compact top-down block sprites only.
+- Spelling UI: Orbitron, white text, 70% transparent dark green background, ≤10 characters.
 
 ## Assets
 - **Map (mobile):** Compact top-down block sprites (~128x128, one grid cell) in `assets/sprites/block/` (towers, foods including pizza and Warhead candies, conveyors, bot).
 - **Manual / Codex:** Larger detailed PNGs and earlier generated assets for towers (base + upgrades), foods, pets, conveyors, etc. in `assets/sprites/towers/`, `assets/sprites/`, etc.
 - Empty modular processing floor for dynamic overlays.
 - Animated GIFs for conveyor movement where useful.
+- Audio starter in `assets/audio/` (success wow, fail flush, calm theme).
 
 ## Next Steps
 1. Adapt the forked Phaser base into the eTD01 theme using modular empty floor + block sprites.
 2. Implement basic straight conveyor per level + free tower placement next to belt.
 3. Implement dried lima beans + UV beam (5→2 hits) as the first playable loop using block cat UV sprite.
-4. Add spelling system that also unlocks conveyor modifiers after level 3 and advances tower visual states.
+4. Build spelling prompt UI (Orbitron, white on 70% transparent dark green, 10-char limit, flash 3×) and wire the starter word list.
 5. Add the food contamination table and tower effect system (slow, DoT, AoE).
 6. Build simple Manual / Codex screen that pulls detailed assets + backstory/stats.
 7. Add trading system for expanded slots and solar battery upkeep.
@@ -137,4 +162,4 @@ Towers are themed around cats, dogs, and fungi with distinct personalities. Each
 10. Prototype cooking goal for self + pets.
 
 ---
-*Updated with retort vacuum sealed mozzarella pizza (high value, high contamination) and Warhead Extreme Sour Doomsday Candies. Block sprites added for all foods.*
+*Updated with full spelling system specs: 10-character limit, Orbitron white on 70% transparent dark green, and starter word list tied to upgrades.*
