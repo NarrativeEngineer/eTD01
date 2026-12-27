@@ -1,40 +1,65 @@
-# eTD01 - Requirements
+# eTD01 - Requirements (Refined)
 
 ## Project Overview
-**Working Title:** eTD01  
+**Working Title:** eTD01 – Expiry Mart Defense  
 **Genre:** Tower Defense Spelling Game  
 **Audience:** 10-12 year olds  
 **Art Style:** Derpy Kawaiicore  
-**Premise:** Survival shopping in an end-of-the-world scenario. You must cook something edible for yourself and your pet cat or dog.
+**Base Code:** Forked Phaser 3 MIT tower defense from [NarrativeEngineer/tower-defense](https://github.com/NarrativeEngineer/tower-defense) (original: SerhiiChoGames/tower-defense)
 
-## Core Requirements
+## Refined Premise
+You run a small end-of-world **E-Mart**. Opportunistic grocery deliveries (near-expiry produce, dairy, meat, canned goods) arrive. You must “acquire” them by treating/irradiating them with towers before they spoil and **infect your existing stock**, making it unusable.
 
-### Gameplay
-- Tower defense mechanics integrated with spelling challenges and word definitions.
-- Players defend against waves while spelling words correctly to build/upgrade defenses or gather resources.
-- Free-form interaction and/or Q/A style prompts for spelling and definitions.
-- Challenge to cook edible meals using collected ingredients (tied to successful spelling/defense).
+Successful treatment turns items into usable stock or cooking ingredients for you and your pets.
 
-### Premise & Narrative
-- End-of-world survival shopping setting.
-- Goal: Successfully prepare edible food for the player character and their pet (cat or dog).
-- Light-hearted, derpy kawaiicore tone suitable for pre-teens.
+## Core Mechanics
 
-### Features
-- Score keeping facility (track points, levels cleared, meals cooked, pet happiness, etc.).
-- Ability to login via Google account to access saved sessions/progress.
-- Persistent sessions across devices via Google auth.
+### Grocery Waves
+- Near-expiry groceries spawn and travel a path toward your stock.
+- Towers treat them in time → convert to usable stock.
+- Failure → infection of existing stock (resource/score/pet happiness loss).
 
-### Design
-- Visual style: Derpy kawaiicore (cute, silly, exaggerated, pastel or chaotic cute aesthetic).
-- Age-appropriate content and difficulty for 10-12 year olds.
+### Treatment Towers (upgradable)
+- Basic Irradiator
+- UV Treatment
+- Microwave
+- Sonic Wave
+- Disinfect Spray
+- Wash Station (water gun)
+- Further upgrades via spelling
 
-### Non-Functional
-- Educational component: Spelling practice with definitions.
-- Engaging loop combining strategy (tower defense), language skills, and narrative survival cooking.
+### Spelling Upgrade System
+- Words must be **readable on screen**.
+- Word **flashes three times**.
+- Player gets a chance to spell it correctly.
+- Correct spelling upgrades a tower or unlocks a new treatment type.
+- Cooldown before the next word appears.
+
+### Pets
+- Real cat and dog breeds with distinct personalities.
+- Examples:
+  - Cats: Siamese (curious), Maine Coon (sturdy), British Shorthair (calm), Abyssinian (energetic)
+  - Dogs: Labrador (loyal), Border Collie (smart), French Bulldog (derpy), Golden Retriever (helpful)
+- Each pet grants different buffs (cooldown reduction, stock protection, longer spelling windows, resource bonuses, etc.).
+- Player selects one cat + one dog at start (or unlocks more).
+
+### Scoring & Persistence
+- Score from treated items, meals cooked, stock saved, waves survived.
+- Google account login to save sessions, pet choices, progress, and high scores.
+
+## Design Constraints
+- Derpy kawaiicore aesthetic (cute, silly, exaggerated, age-appropriate).
+- Free-form and/or Q/A interaction style.
+- Educational spelling + definitions component.
+- Web-hostable (Phaser 3 + Vite).
 
 ## Next Steps
-- Refine core loop and word lists.
-- Define specific tower types, enemy waves, and cooking mechanics.
-- Tech stack selection (web/mobile, backend for scores/auth).
-- Prototype spelling + TD interaction.
+1. Adapt the forked Phaser base into the eTD01 theme.
+2. Implement grocery enemy types and treatment tower visuals/logic.
+3. Build the on-screen word flash (3×) + spelling input system with cooldown.
+4. Add pet selection and buff system.
+5. Integrate Google auth + score persistence.
+6. Prototype cooking goal for self + pets.
+
+---
+*Updated from initial scope notes. Base fork complete.*
