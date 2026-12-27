@@ -25,6 +25,7 @@ Successful treatment turns items into usable (tradeable) stock or cooking ingred
 - **Tower placement is free** as long as the tower is placed next to a conveyor belt.
 - Food delivery by bot is overlaid later in a designated staging area.
 - Modular empty floor assets generated for overlays (see assets/ folder).
+- Map uses **compact top-down block sprites** (one grid cell, ~128x128) for mobile performance.
 
 ### Conveyor Belt Modifiers
 - Basic straight conveyor each level.
@@ -78,8 +79,6 @@ Towers are themed around cats, dogs, and fungi with distinct personalities. Each
 - **Fungal Disinfect Spray** (calm spore fungi): Base mushroom sprayer → Up1 extra mist ports → Up2 bigger cap + multi-nozzle (stronger DoT mist). Personality: calm, quietly effective.
 - **Louis Pasteur** (special French cat scientist): Tiny mustache, laughs “honhonhon”. UV or spray hybrid personality tower. Extra flair on correct spelling.
 
-Sprites generated: base + up1 + up2 for the three main themes + Louis Pasteur special.
-
 **Parity & Combination Rules:**
 - Available towers always cover the current contamination band.
 - Players are expected to mix towers (e.g. Sonic Wave slow + UV hits, or Power Wash AoE + Microwave DoT).
@@ -105,27 +104,35 @@ Sprites generated: base + up1 + up2 for the three main themes + Louis Pasteur sp
 - Score from treated items, meals cooked, stock saved, batches survived, and solar battery payments made.
 - Google account login to save sessions, pet choices, progress, and high scores.
 
+### Manual / Codex
+- Player can look up details, stats, and backstory for each tower, food, and pet.
+- Uses the larger detailed generated assets (not the block map sprites).
+- Includes personality notes (e.g. Louis Pasteur honhonhon), contamination values, upgrade effects, and short flavor text.
+
 ## Design Constraints
 - Derpy kawaiicore hygge cozy aesthetic (cute, silly, exaggerated, age-appropriate, sunset cell-shaded).
 - Free-form and/or Q/A interaction style.
 - Educational spelling + definitions component.
 - Web-hostable (Phaser 3 + Vite).
+- Mobile-friendly: map uses compact top-down block sprites only.
 
 ## Assets
-- Empty modular processing floor (bird’s-eye, scuffed timber, sunset cell shading) generated for dynamic overlays.
-- Transparent PNG sprites and animated GIFs for conveyors, foods, towers (themed cat/dog/fungal with base + 2 upgrades), UI.
-- See assets/sprites/towers/ for themed tower states.
+- **Map (mobile):** Compact top-down block sprites (~128x128, one grid cell) in `assets/sprites/block/`.
+- **Manual / Codex:** Larger detailed PNGs and earlier generated assets for towers (base + upgrades), foods, pets, conveyors, etc. in `assets/sprites/towers/`, `assets/sprites/`, etc.
+- Empty modular processing floor for dynamic overlays.
+- Animated GIFs for conveyor movement where useful.
 
 ## Next Steps
-1. Adapt the forked Phaser base into the eTD01 theme using modular empty floor.
+1. Adapt the forked Phaser base into the eTD01 theme using modular empty floor + block sprites.
 2. Implement basic straight conveyor per level + free tower placement next to belt.
-3. Implement dried lima beans + UV beam (5→2 hits) as the first playable loop using cat UV tower states.
+3. Implement dried lima beans + UV beam (5→2 hits) as the first playable loop using block cat UV sprite.
 4. Add spelling system that also unlocks conveyor modifiers after level 3 and advances tower visual states.
 5. Add the food contamination table and tower effect system (slow, DoT, AoE).
-6. Add trading system for expanded slots and solar battery upkeep.
-7. Add pet selection and buff system.
-8. Integrate Google auth + score persistence.
-9. Prototype cooking goal for self + pets.
+6. Build simple Manual / Codex screen that pulls detailed assets + backstory/stats.
+7. Add trading system for expanded slots and solar battery upkeep.
+8. Add pet selection and buff system.
+9. Integrate Google auth + score persistence.
+10. Prototype cooking goal for self + pets.
 
 ---
-*Updated with themed tower personalities (cat/dog/fungal) and base + two upgrade states. Louis Pasteur honhonhon included.*
+*Updated: compact top-down block sprites for mobile map; detailed assets reserved for Manual/Codex with stats and backstory.*
