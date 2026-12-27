@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>eTD01 Level 1 Test</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #1a1a1a; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    canvas { border: 2px solid #0a3d2e; }
+  </style>
+</head>
+<body>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+  <script type="module">
+    import Level1GameScene from './src/scenes/Level1GameScene.js';
+
+    const config = {
+      type: Phaser.AUTO,
+      width: 800,
+      height: 450,
+      backgroundColor: '#2d1b0e',
+      scene: [Level1GameScene],
+      scale: {
+        mode: Phaser.Scale.FIT,
+        autoCenter: Phaser.Scale.CENTER_BOTH
+      }
+    };
+
+    new Phaser.Game(config);
+  </script>
+</body>
+</html>

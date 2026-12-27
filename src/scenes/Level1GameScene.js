@@ -155,6 +155,14 @@ export default class Level1GameScene extends Phaser.Scene {
       this.uvFireRate = 800; // slightly faster
       this.towers.forEach(t => t.fireRate = this.uvFireRate);
       // Could also reduce hits needed here
+    } else if (!correct) {
+      // Lose one bean
+      if (this.beans.length) {
+        const lost = this.beans.shift();
+        lost.destroy();
+      }
+      // New word 4 ms later
+      this.time.delayedCall(4, () => this.spelling.show());
     }
   }
 
