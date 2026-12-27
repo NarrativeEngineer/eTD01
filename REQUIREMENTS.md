@@ -8,16 +8,24 @@
 **Base Code:** Forked Phaser 3 MIT tower defense from [NarrativeEngineer/tower-defense](https://github.com/NarrativeEngineer/tower-defense) (original: SerhiiChoGames/tower-defense)
 
 ## Refined Premise
-You run a small end-of-world **E-Mart**. Opportunistic grocery deliveries (near-expiry produce, dairy, meat, canned goods) arrive. You must “acquire” them by treating/irradiating them with towers before they spoil and **infect your existing stock**, making it unusable.
+You run a small end-of-world **E-Mart**. Opportunistic grocery deliveries (near-expiry produce, dairy, meat, canned goods) arrive in **batches**. You must “acquire” them by treating/irradiating them with towers before they spoil and **infect your existing stock**, making it unusable.
 
-Successful treatment turns items into usable stock or cooking ingredients for you and your pets.
+Successful treatment turns items into usable (tradeable) stock or cooking ingredients for you and your pets.
 
 ## Core Mechanics
 
-### Grocery Waves
-- Near-expiry groceries spawn and travel a path toward your stock.
-- Towers treat them in time → convert to usable stock.
-- Failure → infection of existing stock (resource/score/pet happiness loss).
+### Batch Deliveries
+- Groceries arrive in discrete **batches** (waves).
+- Successfully treated groceries become **tradeable stock**.
+- Failure to treat a batch item in time infects existing stock (resource/score/pet happiness loss).
+
+### Trading & Upgrades
+- Spend treated stock to purchase:
+  - **Conveyor belt upgrades** (faster movement, better sorting, extra processing time, etc.)
+  - **Expanded slots** (more tower placement spaces or storage capacity)
+- A set minimum amount of managed stock must be reserved or spent each cycle to **pay for the solar battery**.
+  - Keeps the E-Mart powered.
+  - Failure to pay → power loss (slower towers, reduced treatment effectiveness, or increased infection risk).
 
 ### Treatment Towers (upgradable)
 - Basic Irradiator
@@ -44,7 +52,7 @@ Successful treatment turns items into usable stock or cooking ingredients for yo
 - Player selects one cat + one dog at start (or unlocks more).
 
 ### Scoring & Persistence
-- Score from treated items, meals cooked, stock saved, waves survived.
+- Score from treated items, meals cooked, stock saved, batches survived, and solar battery payments made.
 - Google account login to save sessions, pet choices, progress, and high scores.
 
 ## Design Constraints
@@ -55,11 +63,12 @@ Successful treatment turns items into usable stock or cooking ingredients for yo
 
 ## Next Steps
 1. Adapt the forked Phaser base into the eTD01 theme.
-2. Implement grocery enemy types and treatment tower visuals/logic.
+2. Implement grocery batch types and treatment tower visuals/logic.
 3. Build the on-screen word flash (3×) + spelling input system with cooldown.
-4. Add pet selection and buff system.
-5. Integrate Google auth + score persistence.
-6. Prototype cooking goal for self + pets.
+4. Add trading system for conveyor upgrades, expanded slots, and solar battery upkeep.
+5. Add pet selection and buff system.
+6. Integrate Google auth + score persistence.
+7. Prototype cooking goal for self + pets.
 
 ---
-*Updated from initial scope notes. Base fork complete.*
+*Updated with batch deliveries, trading, and solar battery upkeep.*
