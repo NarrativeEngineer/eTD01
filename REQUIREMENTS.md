@@ -97,25 +97,14 @@ Towers are themed around cats, dogs, and fungi with distinct personalities. Each
 - Correct spelling upgrades a tower (fewer hits, unlocks slow/DoT/AoE, advances to next visual state, or new tower type) **or** unlocks conveyor belt segment modifiers (after level 3).
 - Cooldown before the next word appears.
 
-**Starter Word List (≤10 letters):**
-| Word | Length | Effect |
-|------|--------|--------|
-| BEAM | 4 | UV tower: reduce required hits (5→2) |
-| GLOW | 4 | UV tower: faster fire rate |
-| WASH | 4 | Power Wash: unlock AoE splash |
-| MIST | 4 | Disinfect Spray: unlock lingering DoT |
-| SLOW | 4 | Sonic Wave: stronger slow |
-| HEAT | 4 | Microwave: residual heat DoT |
-| CLEAN | 5 | General tower efficiency boost |
-| FRESH | 5 | Extra stock protection |
-| POWER | 5 | Solar battery cost reduction |
-| SPEED | 5 | Conveyor speed modifier (after level 3) |
-| SORT | 4 | Conveyor sorting modifier (after level 3) |
-| EXTRA | 5 | Conveyor extra processing time (after level 3) |
-| SAFE | 4 | Stock infection resistance |
-| PURE | 4 | Louis Pasteur special flair |
-| CAT | 3 | Pet-related buff window |
-| DOG | 3 | Pet-related buff window |
+**Word Source (randomized):**
+- Primary bank: **EOWL** (English Open Word List) filtered to 1–10 letter uppercase words.
+- Files: `assets/words/eowl_10max.json` and `assets/words/eowl_10max.txt` (~128,771 words).
+- Source: https://github.com/kloge/The-English-Open-Word-List
+- Free for word-game use. No proper nouns, no words longer than 10 letters.
+- Difficulty can be tuned by filtering length or by pairing with a frequency list later (short/common early, longer/rarer later).
+
+Example early words still useful as tutorial targets: BEAM, GLOW, WASH, MIST, SLOW, HEAT, CLEAN, FRESH, POWER.
 
 ### Pets
 - Real cat and dog breeds with distinct personalities.
@@ -141,6 +130,7 @@ Towers are themed around cats, dogs, and fungi with distinct personalities. Each
 - Web-hostable (Phaser 3 + Vite).
 - Mobile-friendly: map uses compact top-down block sprites only.
 - Spelling UI: Orbitron, white text, 70% transparent dark green background, ≤10 characters.
+- Spelling words drawn randomly from the EOWL 10-max bank.
 
 ## Assets
 - **Map (mobile):** Compact top-down block sprites (~128x128, one grid cell) in `assets/sprites/block/` (towers, foods including pizza and Warhead candies, conveyors, bot).
@@ -148,12 +138,13 @@ Towers are themed around cats, dogs, and fungi with distinct personalities. Each
 - Empty modular processing floor for dynamic overlays.
 - Animated GIFs for conveyor movement where useful.
 - Audio starter in `assets/audio/` (success wow, fail flush, calm theme).
+- Word bank: `assets/words/eowl_10max.json` + `.txt`.
 
 ## Next Steps
 1. Adapt the forked Phaser base into the eTD01 theme using modular empty floor + block sprites.
 2. Implement basic straight conveyor per level + free tower placement next to belt.
 3. Implement dried lima beans + UV beam (5→2 hits) as the first playable loop using block cat UV sprite.
-4. Build spelling prompt UI (Orbitron, white on 70% transparent dark green, 10-char limit, flash 3×) and wire the starter word list.
+4. Build spelling prompt UI (Orbitron, white on 70% transparent dark green, 10-char limit, flash 3×) and wire random draws from the EOWL bank.
 5. Add the food contamination table and tower effect system (slow, DoT, AoE).
 6. Build simple Manual / Codex screen that pulls detailed assets + backstory/stats.
 7. Add trading system for expanded slots and solar battery upkeep.
@@ -162,4 +153,4 @@ Towers are themed around cats, dogs, and fungi with distinct personalities. Each
 10. Prototype cooking goal for self + pets.
 
 ---
-*Updated with full spelling system specs: 10-character limit, Orbitron white on 70% transparent dark green, and starter word list tied to upgrades.*
+*Updated to use randomized EOWL 10-max word bank instead of a hardcoded list.*
