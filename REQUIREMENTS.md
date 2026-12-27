@@ -4,7 +4,7 @@
 **Working Title:** eTD01 – Expiry Mart Defense  
 **Genre:** Tower Defense Spelling Game  
 **Audience:** 10-12 year olds  
-**Art Style:** Derpy Kawaiicore  
+**Art Style:** Derpy Kawaiicore Hygge Cozy (sunset cell-shaded)  
 **Base Code:** Forked Phaser 3 MIT tower defense from [NarrativeEngineer/tower-defense](https://github.com/NarrativeEngineer/tower-defense) (original: SerhiiChoGames/tower-defense)
 
 ## Refined Premise
@@ -19,10 +19,22 @@ Successful treatment turns items into usable (tradeable) stock or cooking ingred
 - Successfully treated groceries become **tradeable stock**.
 - Failure to treat a batch item in time infects existing stock (resource/score/pet happiness loss).
 
+### Map & Placement (Dynamic per Level)
+- Empty timber-tiled processing floor (scuffed, sunset cell-shaded) serves as the base.
+- **Conveyor belts are dynamic per level** — not fixed. Start with basic straight conveyor belt segments each level.
+- **Tower placement is free** as long as the tower is placed next to a conveyor belt.
+- Food delivery by bot is overlaid later in a designated staging area.
+- Modular empty floor assets generated for overlays (see assets/ folder).
+
+### Conveyor Belt Modifiers
+- Basic straight conveyor each level.
+- Conveyor belt segment modifiers (faster speed, better sorting, extra processing time, etc.) can be won with the same correct spelling mechanism as tower upgrades.
+- These modifiers are introduced after level 3.
+
 ### Trading & Upgrades
 - Spend treated stock to purchase:
-  - **Conveyor belt upgrades** (faster movement, better sorting, extra processing time, etc.)
-  - **Expanded slots** (more tower placement spaces or storage capacity)
+  - Conveyor belt upgrades (or use spelling modifiers)
+  - Expanded slots (more tower placement spaces or storage capacity)
 - A set minimum amount of managed stock must be reserved or spent each cycle to **pay for the solar battery**.
   - Keeps the E-Mart powered.
   - Failure to pay → power loss (slower towers, reduced treatment effectiveness, or increased infection risk).
@@ -68,7 +80,7 @@ Each near-expiry food has a **contamination base value**. Towers deliver treatme
 - Words must be **readable on screen**.
 - Word **flashes three times**.
 - Player gets a chance to spell it correctly.
-- Correct spelling upgrades a tower (fewer hits, unlocks slow/DoT/AoE, or new tower type).
+- Correct spelling upgrades a tower (fewer hits, unlocks slow/DoT/AoE, or new tower type) **or** unlocks conveyor belt segment modifiers (after level 3).
 - Cooldown before the next word appears.
 
 ### Pets
@@ -84,20 +96,25 @@ Each near-expiry food has a **contamination base value**. Towers deliver treatme
 - Google account login to save sessions, pet choices, progress, and high scores.
 
 ## Design Constraints
-- Derpy kawaiicore aesthetic (cute, silly, exaggerated, age-appropriate).
+- Derpy kawaiicore hygge cozy aesthetic (cute, silly, exaggerated, age-appropriate, sunset cell-shaded).
 - Free-form and/or Q/A interaction style.
 - Educational spelling + definitions component.
 - Web-hostable (Phaser 3 + Vite).
 
+## Assets
+- Empty modular processing floor (bird’s-eye, scuffed timber, sunset cell shading) generated for dynamic overlays.
+- Further sets: modular straight conveyor segments, delivery bot, towers, foods, pets, UI.
+
 ## Next Steps
-1. Adapt the forked Phaser base into the eTD01 theme.
-2. Implement dried lima beans + UV beam (5→2 hits) as the first playable loop.
-3. Add the food contamination table and tower effect system (slow, DoT, AoE).
-4. Build the on-screen word flash (3×) + spelling input system with cooldown.
-5. Add trading system for conveyor upgrades, expanded slots, and solar battery upkeep.
-6. Add pet selection and buff system.
-7. Integrate Google auth + score persistence.
-8. Prototype cooking goal for self + pets.
+1. Adapt the forked Phaser base into the eTD01 theme using modular empty floor.
+2. Implement basic straight conveyor per level + free tower placement next to belt.
+3. Implement dried lima beans + UV beam (5→2 hits) as the first playable loop.
+4. Add spelling system that also unlocks conveyor modifiers after level 3.
+5. Add the food contamination table and tower effect system (slow, DoT, AoE).
+6. Add trading system for expanded slots and solar battery upkeep.
+7. Add pet selection and buff system.
+8. Integrate Google auth + score persistence.
+9. Prototype cooking goal for self + pets.
 
 ---
-*Updated with full food list, tower combinations, and upgrade effects (slow / DoT / AoE).*
+*Updated with free tower placement next to conveyor, basic straight belts, and spelling modifiers after level 3.*
