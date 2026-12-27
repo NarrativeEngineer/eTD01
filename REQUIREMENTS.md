@@ -70,17 +70,27 @@ Each near-expiry food has a **contamination base value**. Towers deliver treatme
 | UV + Sonic Combo Station | (Unlock later) | Combines hit + strong slow | High contamination |
 | Full Sanitation Array | (Unlock later) | Slow + DoT + small AoE | Highest contamination (Milk powder, Vegan Coffee) |
 
+**Tower Themes & Personalities (cat / dog / fungal):**
+Towers are themed around cats, dogs, and fungi with distinct personalities. Each variant has a base state + two upgraded states (visual and mechanical).
+
+- **Cat UV Irradiation** (sleepy curious cat): Base single-target beams → Up1 brighter lens/whiskers → Up2 dual beams / antenna ears. Personality: curious, a bit lazy until upgraded.
+- **Dog Power Wash** (loyal energetic dog): Base water gun → Up1 wider nozzle → Up2 dual nozzles / spinning ears (stronger AoE). Personality: loyal, enthusiastic, loves splash.
+- **Fungal Disinfect Spray** (calm spore fungi): Base mushroom sprayer → Up1 extra mist ports → Up2 bigger cap + multi-nozzle (stronger DoT mist). Personality: calm, quietly effective.
+- **Louis Pasteur** (special French cat scientist): Tiny mustache, laughs “honhonhon”. UV or spray hybrid personality tower. Extra flair on correct spelling.
+
+Sprites generated: base + up1 + up2 for the three main themes + Louis Pasteur special.
+
 **Parity & Combination Rules:**
 - Available towers always cover the current contamination band.
 - Players are expected to mix towers (e.g. Sonic Wave slow + UV hits, or Power Wash AoE + Microwave DoT).
-- Spelling upgrades unlock or strengthen special effects (slow, DoT, AoE splash).
+- Spelling upgrades unlock or strengthen special effects (slow, DoT, AoE splash) and advance the visual state.
 - Higher levels introduce foods with higher contamination that reward multi-tower setups rather than a single super-tower.
 
 ### Spelling Upgrade System
 - Words must be **readable on screen**.
 - Word **flashes three times**.
 - Player gets a chance to spell it correctly.
-- Correct spelling upgrades a tower (fewer hits, unlocks slow/DoT/AoE, or new tower type) **or** unlocks conveyor belt segment modifiers (after level 3).
+- Correct spelling upgrades a tower (fewer hits, unlocks slow/DoT/AoE, advances to next visual state, or new tower type) **or** unlocks conveyor belt segment modifiers (after level 3).
 - Cooldown before the next word appears.
 
 ### Pets
@@ -103,13 +113,14 @@ Each near-expiry food has a **contamination base value**. Towers deliver treatme
 
 ## Assets
 - Empty modular processing floor (bird’s-eye, scuffed timber, sunset cell shading) generated for dynamic overlays.
-- Further sets: modular straight conveyor segments, delivery bot, towers, foods, pets, UI.
+- Transparent PNG sprites and animated GIFs for conveyors, foods, towers (themed cat/dog/fungal with base + 2 upgrades), UI.
+- See assets/sprites/towers/ for themed tower states.
 
 ## Next Steps
 1. Adapt the forked Phaser base into the eTD01 theme using modular empty floor.
 2. Implement basic straight conveyor per level + free tower placement next to belt.
-3. Implement dried lima beans + UV beam (5→2 hits) as the first playable loop.
-4. Add spelling system that also unlocks conveyor modifiers after level 3.
+3. Implement dried lima beans + UV beam (5→2 hits) as the first playable loop using cat UV tower states.
+4. Add spelling system that also unlocks conveyor modifiers after level 3 and advances tower visual states.
 5. Add the food contamination table and tower effect system (slow, DoT, AoE).
 6. Add trading system for expanded slots and solar battery upkeep.
 7. Add pet selection and buff system.
@@ -117,4 +128,4 @@ Each near-expiry food has a **contamination base value**. Towers deliver treatme
 9. Prototype cooking goal for self + pets.
 
 ---
-*Updated with free tower placement next to conveyor, basic straight belts, and spelling modifiers after level 3.*
+*Updated with themed tower personalities (cat/dog/fungal) and base + two upgrade states. Louis Pasteur honhonhon included.*
