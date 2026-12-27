@@ -56,9 +56,11 @@ Each near-expiry food has a **contamination base value**. Towers deliver treatme
 | Powdered Spicy Eggs | 15 | Fine powder, airborne risk. AoE splash useful. |
 | Marmite flavoured Ancient Grains Crackers | 18 | Dense, sticky. Slow + multiple hits. |
 | Desiccated Coconut Protein Powder mix | 22 | Dry powder, clumps. AoE + DoT combo. |
+| Warhead Extreme Sour Doomsday Candies | 26 | Extreme sour. DoT + AoE helpful. High kid appeal. |
 | Freeze dried kimchi | 28 | High fermentation risk. Strong DoT + slow. |
 | Sealed Milk powder left in the sun | 35 | Heat-damaged, high bacterial risk. Needs multi-tower combo. |
 | Vegan Coffee Half and Half | 42 | Emulsion, separates easily. Full combo (slow + AoE + DoT). |
+| Retort vacuum sealed mozzarella pizza | 55 | High value drop. Very high contamination. Full multi-tower required. |
 
 **Tower List (base + upgrade effects via spelling):**
 | Tower | Base Effect | Upgrade Effects (spelling) | Best Against |
@@ -69,7 +71,7 @@ Each near-expiry food has a **contamination base value**. Towers deliver treatme
 | Disinfect Spray | Moderate hits | DoT lingering mist | Medium-high contamination |
 | Power Wash (Water Gun) | Single-target wash | **AoE splash** (hits nearby foods) | Powdery / clumping items (Spicy Eggs, Coconut mix) |
 | UV + Sonic Combo Station | (Unlock later) | Combines hit + strong slow | High contamination |
-| Full Sanitation Array | (Unlock later) | Slow + DoT + small AoE | Highest contamination (Milk powder, Vegan Coffee) |
+| Full Sanitation Array | (Unlock later) | Slow + DoT + small AoE | Highest contamination (Milk powder, Vegan Coffee, Pizza) |
 
 **Tower Themes & Personalities (cat / dog / fungal):**
 Towers are themed around cats, dogs, and fungi with distinct personalities. Each variant has a base state + two upgraded states (visual and mechanical).
@@ -117,7 +119,7 @@ Towers are themed around cats, dogs, and fungi with distinct personalities. Each
 - Mobile-friendly: map uses compact top-down block sprites only.
 
 ## Assets
-- **Map (mobile):** Compact top-down block sprites (~128x128, one grid cell) in `assets/sprites/block/`.
+- **Map (mobile):** Compact top-down block sprites (~128x128, one grid cell) in `assets/sprites/block/` (towers, foods including pizza and Warhead candies, conveyors, bot).
 - **Manual / Codex:** Larger detailed PNGs and earlier generated assets for towers (base + upgrades), foods, pets, conveyors, etc. in `assets/sprites/towers/`, `assets/sprites/`, etc.
 - Empty modular processing floor for dynamic overlays.
 - Animated GIFs for conveyor movement where useful.
@@ -135,4 +137,4 @@ Towers are themed around cats, dogs, and fungi with distinct personalities. Each
 10. Prototype cooking goal for self + pets.
 
 ---
-*Updated: compact top-down block sprites for mobile map; detailed assets reserved for Manual/Codex with stats and backstory.*
+*Updated with retort vacuum sealed mozzarella pizza (high value, high contamination) and Warhead Extreme Sour Doomsday Candies. Block sprites added for all foods.*
