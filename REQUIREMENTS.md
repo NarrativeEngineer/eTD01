@@ -28,29 +28,47 @@ Successful treatment turns items into usable (tradeable) stock or cooking ingred
   - Failure to pay → power loss (slower towers, reduced treatment effectiveness, or increased infection risk).
 
 ### Treatment Towers & Contamination
-Each near-expiry food has a **contamination base value**. Towers must deliver enough hits/treatment to reduce contamination to zero.
+Each near-expiry food has a **contamination base value**. Towers deliver treatment hits or effects to reduce contamination to zero. Levels do **not** map 1:1 to towers — combinations of towers are expected and encouraged. Higher contamination bands unlock stronger towers while keeping parity so the player always has a viable path.
 
 **Starting setup (parity level 1):**
-- Initial tower: simple **UV irradiation beams**.
-- Initial stock / starter food: **Dried Lima Beans** (low contamination risk, base value requiring a few blasts).
-- UV beam needs **5 hits** to fully treat dried lima beans.
-- Correct spelling upgrade reduces required hits to **2**.
+- Initial tower: simple **UV Irradiation Beams** (single-target, direct hits).
+- Starter food: **Dried Lima Beans** (contamination 5). Needs 5 UV hits; spelling upgrade reduces to 2 hits.
 
-**Progression rule — Tower / Food Contamination Parity:**
-- As levels increase, incoming food has higher contamination base values.
-- Higher contamination requires different (or upgraded) towers and more powerful treatment.
-- Available towers and food contamination levels stay in **parity** so the player always has a viable treatment path but must upgrade to keep up.
+**Food List (contamination base values — higher = more contaminated / harder):**
+| Food | Contamination | Notes / Preferred Treatment Style |
+|------|---------------|-----------------------------------|
+| Dried Lima Beans | 5 | Starter. Low risk. Pure UV hits. |
+| Fried Shallots | 8 | Light oil residue. UV + light slow helps. |
+| Natto Instant Noodle | 12 | Sticky, fermented. Benefits from slow + DoT. |
+| Powdered Spicy Eggs | 15 | Fine powder, airborne risk. AoE splash useful. |
+| Marmite flavoured Ancient Grains Crackers | 18 | Dense, sticky. Slow + multiple hits. |
+| Desiccated Coconut Protein Powder mix | 22 | Dry powder, clumps. AoE + DoT combo. |
+| Freeze dried kimchi | 28 | High fermentation risk. Strong DoT + slow. |
+| Sealed Milk powder left in the sun | 35 | Heat-damaged, high bacterial risk. Needs multi-tower combo. |
+| Vegan Coffee Half and Half | 42 | Emulsion, separates easily. Full combo (slow + AoE + DoT). |
 
-**Planned tower progression (examples):**
-- Level 1: UV Irradiation beams (dried lima beans, 5 → 2 hits)
-- Later: Microwave, Sonic Wave, Disinfect Spray, Wash Station (water gun), etc.
-- Each new tower type handles higher contamination bands; spelling upgrades improve efficiency (fewer hits, faster beams, wider coverage).
+**Tower List (base + upgrade effects via spelling):**
+| Tower | Base Effect | Upgrade Effects (spelling) | Best Against |
+|-------|-------------|----------------------------|--------------|
+| UV Irradiation Beams | Single-target hits | Reduce required hits (5→2), faster fire rate | Low contamination (Lima Beans, Shallots) |
+| Microwave | Medium single-target damage | Damage-over-time residual heat | Medium sticky/fermented (Natto, Crackers) |
+| Sonic Wave | Hits + brief slow | Stronger slow (longer travel time) | Anything that benefits from extra treatment window |
+| Disinfect Spray | Moderate hits | DoT lingering mist | Medium-high contamination |
+| Power Wash (Water Gun) | Single-target wash | **AoE splash** (hits nearby foods) | Powdery / clumping items (Spicy Eggs, Coconut mix) |
+| UV + Sonic Combo Station | (Unlock later) | Combines hit + strong slow | High contamination |
+| Full Sanitation Array | (Unlock later) | Slow + DoT + small AoE | Highest contamination (Milk powder, Vegan Coffee) |
+
+**Parity & Combination Rules:**
+- Available towers always cover the current contamination band.
+- Players are expected to mix towers (e.g. Sonic Wave slow + UV hits, or Power Wash AoE + Microwave DoT).
+- Spelling upgrades unlock or strengthen special effects (slow, DoT, AoE splash).
+- Higher levels introduce foods with higher contamination that reward multi-tower setups rather than a single super-tower.
 
 ### Spelling Upgrade System
 - Words must be **readable on screen**.
 - Word **flashes three times**.
 - Player gets a chance to spell it correctly.
-- Correct spelling upgrades a tower (e.g. reduces required hits) or unlocks a new treatment type.
+- Correct spelling upgrades a tower (fewer hits, unlocks slow/DoT/AoE, or new tower type).
 - Cooldown before the next word appears.
 
 ### Pets
@@ -73,8 +91,8 @@ Each near-expiry food has a **contamination base value**. Towers must deliver en
 
 ## Next Steps
 1. Adapt the forked Phaser base into the eTD01 theme.
-2. Implement dried lima beans as starter food + simple UV irradiation tower (5 hits → 2 hits via spelling).
-3. Define contamination base values per food type and enforce tower/food parity by level.
+2. Implement dried lima beans + UV beam (5→2 hits) as the first playable loop.
+3. Add the food contamination table and tower effect system (slow, DoT, AoE).
 4. Build the on-screen word flash (3×) + spelling input system with cooldown.
 5. Add trading system for conveyor upgrades, expanded slots, and solar battery upkeep.
 6. Add pet selection and buff system.
@@ -82,4 +100,4 @@ Each near-expiry food has a **contamination base value**. Towers must deliver en
 8. Prototype cooking goal for self + pets.
 
 ---
-*Updated with initial UV tower, dried lima beans, contamination values, and tower-food parity.*
+*Updated with full food list, tower combinations, and upgrade effects (slow / DoT / AoE).*
